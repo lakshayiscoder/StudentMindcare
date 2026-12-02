@@ -1,0 +1,104 @@
+{
+  "best_model": "Logistic Regression",
+  "test_accuracy": 96.44,
+  "total_training_records": 1821,
+  "classes": [
+    "Low",
+    "Moderate",
+    "High"
+  ],
+  "features": {
+    "anxiety": {
+      "label": "Anxiety & Nervous Tension",
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    "depression": {
+      "label": "Depression & Low Mood",
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    "headache_frequency": {
+      "label": "Tension Headaches",
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    "sleep_deprivation": {
+      "label": "Sleep Disruptions",
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    "academic_workload": {
+      "label": "Academic Study Workload",
+      "min": 0,
+      "max": 5,
+      "default": 2
+    },
+    "exam_panic": {
+      "label": "Exam & Assessment Panic",
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    "poor_living_condition": {
+      "label": "Living Environment Conditions",
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    "lack_of_social_support": {
+      "label": "Social Isolation & Support",
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    "peer_competition_pressure": {
+      "label": "Peer Competition Pressure",
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    "future_career_worry": {
+      "label": "Career & Placement Anxiety",
+      "min": 0,
+      "max": 5,
+      "default": 2
+    },
+    "financial_hardship": {
+      "label": "Financial Strain",
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    "physical_exhaustion": {
+      "label": "Physical Exhaustion & Fatigue",
+      "min": 0,
+      "max": 5,
+      "default": 1
+    }
+  },
+  "model_comparison": {
+    "Random Forest": {
+      "Accuracy (%)": 92.88,
+      "Precision (%)": 92.93,
+      "Recall (%)": 92.88,
+      "F1-Score (%)": 92.72
+    },
+    "Support Vector Machine (RBF)": {
+      "Accuracy (%)": 96.16,
+      "Precision (%)": 96.36,
+      "Recall (%)": 96.16,
+      "F1-Score (%)": 96.19
+    },
+    "Logistic Regression": {
+      "Accuracy (%)": 96.44,
+      "Precision (%)": 96.97,
+      "Recall (%)": 96.44,
+      "F1-Score (%)": 96.53
+    }
+  }
+}
