@@ -18,7 +18,12 @@ DB_PATH = BASE_DIR / "mindcare.db"
 API_URL = "http://127.0.0.1:8000"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-st.set_page_config(page_title="MindCare — Student Wellbeing", page_icon="🌿", layout="wide")
+st.set_page_config(
+    page_title="MindCare — Student Wellbeing",
+    page_icon="🌿",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
 
 # ===================== DESIGN SYSTEM =====================
 st.markdown("""
@@ -37,7 +42,7 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 }
 header[data-testid="stHeader"] { background: transparent !important; }
 #MainMenu, footer, [data-testid="stToolbar"] { visibility: hidden; }
-.block-container { padding-top: 2rem !important; max-width: 1180px; }
+.block-container { padding-top: 3.6rem !important; padding-bottom: 2.5rem !important; max-width: 1180px; }
 
 h1, h2, h3, h4 {
     font-family: 'Bricolage Grotesque', sans-serif !important;
@@ -46,14 +51,12 @@ h1, h2, h3, h4 {
 .stMarkdown p, label p, label { color: var(--ink); font-family: 'Figtree', sans-serif; }
 [data-testid="stCaptionContainer"] p { color: var(--muted) !important; }
 
-/* cards = bordered containers */
 div[data-testid="stVerticalBlockBorderWrapper"] {
     background: var(--surface) !important; border: 1px solid var(--line) !important;
     border-radius: 16px !important; padding: 0.4rem 0.6rem !important;
     box-shadow: 0 1px 2px rgba(16,32,46,.04);
 }
 
-/* inputs */
 :root { color-scheme: light; }
 div[data-baseweb="input"], div[data-baseweb="base-input"], .stSelectbox div[data-baseweb="select"] > div {
     background: #fff !important; color: var(--ink) !important;
@@ -71,10 +74,10 @@ div[data-baseweb="popover"] ul, div[data-baseweb="menu"] { background: #fff !imp
 div[data-baseweb="popover"] li { color: var(--ink) !important; }
 [data-testid="stCaptionContainer"] { opacity: 1 !important; }
 
-/* buttons */
 .stButton > button, .stDownloadButton > button {
     border-radius: 10px !important; font-weight: 600 !important; padding: 0.55rem 1.3rem !important;
     font-family: 'Figtree', sans-serif !important; transition: transform .12s ease, box-shadow .12s ease;
+    line-height: 1.4 !important; min-height: 42px !important;
 }
 .stButton > button[kind="primary"] {
     background: var(--teal) !important; border: 1px solid var(--teal) !important; color: #fff !important;
@@ -85,7 +88,6 @@ div[data-baseweb="popover"] li { color: var(--ink) !important; }
 }
 .stButton > button:not([kind="primary"]):hover, .stDownloadButton > button:hover { border-color: var(--teal) !important; color: var(--teal) !important; }
 
-/* tabs */
 button[data-baseweb="tab"], button[role="tab"] { background: transparent !important; }
 button[data-baseweb="tab"] p, button[role="tab"] p, button[role="tab"] div { color: #64748B !important; font-weight: 600 !important; }
 button[role="tab"][aria-selected="true"] p, button[role="tab"][aria-selected="true"] div { color: var(--teal) !important; }
@@ -94,7 +96,6 @@ button[role="tab"][aria-selected="true"] p, button[role="tab"][aria-selected="tr
 }
 [data-baseweb="tab-border"] { background: var(--line) !important; background-color: var(--line) !important; height: 1px !important; }
 
-/* radio -> pill chips */
 div[role="radiogroup"] { display: flex; flex-wrap: wrap; gap: .45rem !important; margin-top: .25rem; }
 div[role="radiogroup"] > label {
     background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
@@ -106,13 +107,13 @@ div[role="radiogroup"] > label:hover { border-color: var(--teal); }
 div[role="radiogroup"] > label:has(input:checked) { background: var(--teal); border-color: var(--teal); }
 div[role="radiogroup"] > label:has(input:checked) p { color: #fff !important; }
 
-/* sidebar */
 section[data-testid="stSidebar"] { background: var(--teal-d) !important; }
 section[data-testid="stSidebar"] * { color: #D6ECEA !important; }
 section[data-testid="stSidebar"] .stButton > button {
-    background: transparent !important; border: 1px solid rgba(255,255,255,.25) !important; width: 100%;
+    background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.25) !important; width: 100%;
 }
-section[data-testid="stSidebar"] .stButton > button:hover { background: rgba(255,255,255,.08) !important; }
+section[data-testid="stSidebar"] .stButton > button:hover { background: rgba(255,255,255,.16) !important; }
+
 .brand { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 1.35rem; color: #fff !important; letter-spacing: -0.02em; }
 .brand b { color: #5EEAD4 !important; }
 .userchip { display:flex; gap:.7rem; align-items:center; margin: 1.2rem 0 .8rem; }
@@ -120,7 +121,6 @@ section[data-testid="stSidebar"] .stButton > button:hover { background: rgba(255
 .userchip .nm { font-weight:600; line-height:1.2; color:#fff !important; font-size:.92rem; }
 .userchip .rl { font-size:.75rem; opacity:.75; }
 
-/* hero (login + student) */
 .hero {
     background: radial-gradient(1200px 400px at 90% -10%, #14A39F 0%, rgba(20,163,159,0) 60%), var(--teal-d);
     border-radius: 22px; padding: 2.6rem 2.4rem; color: #fff; height: 100%;
@@ -135,7 +135,6 @@ section[data-testid="stSidebar"] .stButton > button:hover { background: rgba(255
 .hero.slim h1 { font-size: 2rem; margin-bottom: .4rem; }
 .hero.slim p { margin: 0; }
 
-/* wellness streak pills in hero */
 .streak-row { display:flex; gap:.75rem; }
 .streak-pill { background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22); border-radius:14px; padding:.65rem 1rem; text-align:center; min-width:110px; }
 .streak-pill .sv { font-family:'Bricolage Grotesque',sans-serif; font-size:1.45rem; font-weight:700; color:#5EEAD4 !important; line-height:1.1; }
@@ -144,7 +143,6 @@ section[data-testid="stSidebar"] .stButton > button:hover { background: rgba(255
 .note { background:var(--teal-l); border-radius:12px; padding:.85rem 1rem; font-size:.88rem; color:#0A4B4A; margin-top:.8rem; line-height:1.6; }
 .note code { background:#fff; border-radius:6px; padding:1px 6px; color:var(--teal-d); }
 
-/* stepper */
 .stepper { display:flex; align-items:center; gap:.7rem; margin: .2rem 0 1.1rem; }
 .stepper i { flex:0 0 46px; height:2px; background:var(--line); }
 .stp { display:flex; align-items:center; gap:.55rem; font-weight:600; color:var(--muted); font-size:.92rem; }
@@ -153,17 +151,14 @@ section[data-testid="stSidebar"] .stButton > button:hover { background: rgba(255
 .stp.on span { background:var(--teal); border-color:var(--teal); color:#fff; }
 .stp.done span { background:var(--teal-l); border-color:var(--teal); color:var(--teal); }
 
-/* question header */
 .qt { font-weight:600; font-size:1rem; margin:0; }
 .qh { color:var(--muted); font-size:.84rem; margin:.1rem 0 .35rem; }
 
-/* gauge */
 .gauge { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1.4rem 1.2rem 1.5rem; text-align:center; height:100%; }
 .gauge svg { width:100%; max-width:260px; }
 .g-label { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:1.9rem; letter-spacing:-0.02em; margin-top:-.4rem; }
 .g-sub { color:var(--muted); font-size:.88rem; margin-top:.15rem; }
 
-/* dimension bars */
 .dims { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1.3rem 1.5rem; height:100%; }
 .dims h4 { margin:0 0 1rem; font-size:1.05rem; }
 .dim { margin-bottom:.95rem; }
@@ -172,7 +167,6 @@ section[data-testid="stSidebar"] .stButton > button:hover { background: rgba(255
 .bar { height:9px; background:var(--bg); border-radius:99px; overflow:hidden; }
 .bar > div { height:100%; border-radius:99px; }
 
-/* SHAP explanation rows */
 .shap-card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1.3rem 1.5rem; margin-top:1rem; }
 .shap-row { display:flex; align-items:center; justify-content:space-between; padding:.5rem 0; border-bottom:1px solid var(--line); font-size:.9rem; }
 .shap-row:last-child { border-bottom:none; }
@@ -180,7 +174,6 @@ section[data-testid="stSidebar"] .stButton > button:hover { background: rgba(255
 .shap-up { background:#FDE8E8; color:#B42318; }
 .shap-down { background:#DCFCE7; color:#15803D; }
 
-/* Support banner + Breathing animation */
 .crisis-box { background:#FFF5F5; border:1px solid #FECACA; border-left:5px solid var(--high); border-radius:16px; padding:1.2rem 1.4rem; margin:1rem 0; }
 .crisis-box h4 { color:#991B1B !important; margin:0 0 .35rem; }
 .crisis-box p { color:#7F1D1D !important; font-size:.92rem; margin:0; line-height:1.55; }
@@ -198,16 +191,14 @@ section[data-testid="stSidebar"] .stButton > button:hover { background: rgba(255
     75% { transform: scale(0.85); background:#E3F4F2; }
 }
 
-/* interventions */
 .tip { display:flex; gap:1rem; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.1rem 1.3rem; margin-bottom:.8rem; }
 .tip .tic { width:44px; height:44px; border-radius:12px; background:var(--teal-l); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
 .tip h4 { margin:0 0 .3rem; font-size:1.02rem; }
 .tip ul { margin:0; padding-left:1.1rem; color:#334155; font-size:.92rem; line-height:1.55; }
 
-/* counselor KPIs + alerts */
 .kpi { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.2rem 1.4rem; }
-.kpi .v { font-family:'Bricolage Grotesque',sans-serif; font-size:2.2rem; font-weight:700; letter-spacing:-0.03em; line-height:1.1; }
-.kpi .l { color:var(--muted); font-size:.88rem; margin-top:.2rem; }
+.kpi .v { font-family:'Bricolage Grotesque',sans-serif; font-size:2.1rem; font-weight:700; letter-spacing:-0.03em; line-height:1.1; }
+.kpi .l { color:var(--muted); font-size:.88rem; margin-top:.25rem; }
 .alert { display:flex; gap:.9rem; align-items:center; background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--high); border-radius:14px; padding:.85rem 1.1rem; margin-bottom:.6rem; }
 .alert.esc { background:#FFF5F5; }
 .alert .av { width:40px; height:40px; border-radius:50%; background:#FDE8E8; color:#B42318; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; flex-shrink:0; }
@@ -288,7 +279,6 @@ FEATURE_LABELS = {
 
 
 def compute_shap_drivers(inputs_dict: dict):
-    """Computes top features pushing stress probability UP or DOWN using SHAP."""
     ordered = list(local_meta["features"].keys())
     df_in = pd.DataFrame([[inputs_dict.get(f, 1) for f in ordered]], columns=ordered)
     pred_idx = int(local_model.predict(df_in)[0])
@@ -324,7 +314,6 @@ def compute_shap_drivers(inputs_dict: dict):
 
 
 def generate_pdf_report(user_name: str, label: str, conf: float, dims: dict, drivers: list) -> bytes:
-    """Builds a clean downloadable PDF summary report."""
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Helvetica", "B", 18)
@@ -366,7 +355,6 @@ def generate_pdf_report(user_name: str, label: str, conf: float, dims: dict, dri
 
 
 def get_student_wellness_metrics(username: str):
-    """Calculates Weekly Wellness Score (0-100) and check-in streak from SQLite history."""
     conn = sqlite3.connect(DB_PATH)
     rows = conn.execute(
         "SELECT timestamp, predicted_stress FROM predictions WHERE student_id=? ORDER BY id DESC",
@@ -403,6 +391,116 @@ if "survey_inputs" not in st.session_state:
     st.session_state.survey_inputs = {}
 if "prediction_result" not in st.session_state:
     st.session_state.prediction_result = None
+if "show_metrics" not in st.session_state:
+    st.session_state.show_metrics = False
+
+
+def render_model_metrics_page():
+    best_name = local_meta.get("best_model", "Logistic Regression")
+    comp = local_meta.get("model_comparison", {})
+    best_metrics = comp.get(best_name, {})
+    acc = best_metrics.get("Accuracy (%)", local_meta.get("test_accuracy", 0))
+    prec = best_metrics.get("Precision (%)", 0)
+    rec = best_metrics.get("Recall (%)", 0)
+    f1 = best_metrics.get("F1-Score (%)", 0)
+    total_rows = local_meta.get("total_training_records", 1821)
+
+    md("""
+    <div class="hero slim">
+        <div>
+            <h1>Model Performance & Dataset Architecture</h1>
+            <p>Active classifier metrics, cross-validated algorithm comparison, and training corpus details.</p>
+        </div>
+    </div>
+    """)
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.markdown(f'<div class="kpi"><div class="v" style="color:var(--teal)">{acc}%</div><div class="l">Test Accuracy</div></div>', unsafe_allow_html=True)
+    k2.markdown(f'<div class="kpi"><div class="v">{prec}%</div><div class="l">Weighted Precision</div></div>', unsafe_allow_html=True)
+    k3.markdown(f'<div class="kpi"><div class="v">{rec}%</div><div class="l">Weighted Recall</div></div>', unsafe_allow_html=True)
+    k4.markdown(f'<div class="kpi"><div class="v" style="color:var(--low)">{f1}%</div><div class="l">Weighted F1-Score</div></div>', unsafe_allow_html=True)
+
+    md("<div style='height:1.1rem'></div>")
+
+    c_mod, c_data = st.columns(2, gap="medium")
+    with c_mod:
+        with st.container(border=True):
+            st.markdown("#### 🧠 Active Deployed Classifier")
+            st.markdown(f"**Winning Model:** `{best_name}`")
+            st.markdown("""
+            - **Selection Metric:** Highest 5-fold stratified cross-validated **Weighted F1-Score**.
+            - **Hyperparameter Tuning:** `GridSearchCV` (5 folds) with `class_weight='balanced'` to handle class distribution skew.
+            - **Output Classes:** 3-level classification — `0: Low Stress`, `1: Moderate Stress`, `2: High Stress`.
+            - **Explainability:** `SHAP` (SHapley Additive exPlanations) calculates per-feature impact on every prediction.
+            """)
+
+    with c_data:
+        with st.container(border=True):
+            st.markdown("#### 📊 Training Corpus & Harmonization")
+            st.markdown(f"**Unified Dataset:** `{total_rows:,} student records` (80% Train / 20% Stratified Test)")
+            st.markdown("""
+            - **1. `StressLevelDataset.csv` (1,200 rows):** Primary 12-feature survey calibrated on a `0–5` severity scale.
+            - **2. `student_stress.csv` (520 rows):** 1–5 Likert survey with inverted sleep and social indicators normalized to `0–5`.
+            - **3. `Student Mental health.csv` (101 rows):** Clinical symptom records (`Depression`, `Anxiety`, `Panic Attack`) encoded with class-median imputation.
+            """)
+
+    md("<div style='height:.8rem'></div>")
+    st.subheader("Multi-Model Benchmark Comparison")
+    if comp:
+        df_comp = pd.DataFrame.from_dict(comp, orient="index")
+        col_tbl, col_cht = st.columns([1.2, 1], gap="medium")
+        with col_tbl:
+            st.dataframe(df_comp, use_container_width=True)
+        with col_cht:
+            st.bar_chart(df_comp[["Accuracy (%)", "Precision (%)", "Recall (%)", "F1-Score (%)"]], height=230)
+
+
+# ===================== TOP BAR & SIDEBAR NAVIGATION =====================
+top_l, top_r = st.columns([4.2, 1.3])
+with top_r:
+    btn_label = "← Back to App" if st.session_state.show_metrics else "📊 Model & Metrics"
+    if st.button(btn_label, use_container_width=True, key="top_metrics_toggle"):
+        st.session_state.show_metrics = not st.session_state.show_metrics
+        st.rerun()
+
+md("<div style='height:0.6rem'></div>")
+
+with st.sidebar:
+    md('<div class="brand">Mind<b>Care</b></div>')
+    if st.session_state.user is not None:
+        u = st.session_state.user
+        md(f"""
+        <div class="userchip">
+            <div class="avatar">{esc(initials(u['full_name']))}</div>
+            <div><div class="nm">{esc(u['full_name'])}</div><div class="rl">{esc(u['role'].capitalize())}</div></div>
+        </div>
+        """)
+    else:
+        md("<div style='height:1rem'></div>")
+
+    if st.button("🏠 Main Workspace", key="side_home_btn"):
+        st.session_state.show_metrics = False
+        st.rerun()
+    if st.button("📊 Model & Metrics", key="side_metrics_btn"):
+        st.session_state.show_metrics = True
+        st.rerun()
+
+    st.divider()
+    st.caption(f"Model: {local_meta.get('best_model')}")
+    st.caption(f"Accuracy: {local_meta.get('test_accuracy')}% | {local_meta.get('total_training_records', 1821)} rows")
+
+    if st.session_state.user is not None:
+        if st.button("Sign out", key="side_signout"):
+            st.session_state.user = None
+            st.session_state.prediction_result = None
+            st.session_state.show_metrics = False
+            st.session_state.step = 1
+            st.rerun()
+
+if st.session_state.show_metrics:
+    render_model_metrics_page()
+    st.stop()
+
 
 # ===================== LOGIN & REGISTRATION =====================
 if st.session_state.user is None:
@@ -477,24 +575,9 @@ if st.session_state.user is None:
         """)
     st.stop()
 
-# ===================== SIDEBAR =====================
-user = st.session_state.user
-with st.sidebar:
-    md('<div class="brand">Mind<b>Care</b></div>')
-    md(f"""
-    <div class="userchip">
-        <div class="avatar">{esc(initials(user['full_name']))}</div>
-        <div><div class="nm">{esc(user['full_name'])}</div><div class="rl">{esc(user['role'].capitalize())}</div></div>
-    </div>
-    """)
-    st.caption(f"Model: {local_meta.get('best_model')} · {local_meta.get('test_accuracy')}% accuracy")
-    if st.button("Sign out"):
-        st.session_state.user = None
-        st.session_state.prediction_result = None
-        st.session_state.step = 1
-        st.rerun()
-
 # ===================== COUNSELOR DASHBOARD =====================
+user = st.session_state.user
+
 if user["role"] == "counselor":
     md("""
     <div class="hero slim">
@@ -632,7 +715,6 @@ def tip(icon, title, items):
     md(f'<div class="tip"><div class="tic">{icon}</div><div><h4>{title}</h4><ul>{lis}</ul></div></div>')
 
 
-# ==================== TAB 1: CHECK-IN, SHAP, WHAT-IF & PDF ====================
 with tab_survey:
     stepper(st.session_state.step)
 
@@ -747,7 +829,6 @@ with tab_survey:
                + dim_bar("Environment", env_score)
                + '</div>')
 
-        # --- EXPLAINABLE AI (SHAP) SECTION ---
         shap_html = '<div class="shap-card"><h4 style="margin:0 0 .3rem">Why this result? (Explainable AI · SHAP)</h4><p style="color:var(--muted);font-size:.86rem;margin:0 0 .8rem">Top answers pushing your predicted stress level up or down:</p>'
         for d in shap_drivers:
             is_up = d["impact"] > 0
@@ -757,7 +838,6 @@ with tab_survey:
         shap_html += '</div>'
         md(shap_html)
 
-        # --- INTERACTIVE WHAT-IF SIMULATOR ---
         md("<div style='height:1.1rem'></div>")
         with st.container(border=True):
             st.markdown("#### 🎛️ What-if simulator")
@@ -785,7 +865,6 @@ with tab_survey:
             md(f'<div style="background:var(--bg);border-radius:12px;padding:.75rem 1rem;margin-top:.5rem;font-size:.95rem;">'
                f'Simulated outcome: <b style="color:{sim_col_color}">{sim_label} stress</b> ({sim_conf}% confidence)</div>')
 
-        # --- INDIA CRISIS HELPLINE & 1-MIN BREATHING EXERCISE ---
         if label == "High":
             md("""
             <div class="crisis-box">
@@ -825,7 +904,6 @@ with tab_survey:
                 "Everything looks balanced. Keep your current study and sleep habits."])
 
 
-# ==================== TAB 2: MY SEMESTER ====================
 with tab_traj:
     st.subheader("Your stress over time")
     if api_online:
